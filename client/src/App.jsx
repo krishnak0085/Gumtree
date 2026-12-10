@@ -403,13 +403,21 @@ const Contact = () => {
           </form>
         </div>
         <div>
-<div className="h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md border border-[#d5c29e]">
-  <img
-    src="https://res.cloudinary.com/df9hmbsiz/image/upload/YOUR_IMAGE_ID/factory.jpg"
-    alt="Gumtree Plywood Factory - Jagadhri, Yamunanagar"
-    className="w-full h-full object-cover"
-  />
-</div>         
+<div>
+  <div className="h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md border border-[#d5c29e]">
+    <video
+      src="https://res.cloudinary.com/df9hmbsiz/video/upload/f_auto,q_auto/v1796908580/074d837d-782f-44e9-8ea8-0b6debace116.mp4"
+      autoPlay
+      muted
+      loop
+      playsInline
+      className="w-full h-full object-cover"
+    />
+  </div>
+  <div className="mt-4 text-sm text-gray-700">
+    Address: Jagadhri, Yamunanagar, Haryana • Phone: +91-8053031325 • Email: gumtree.plywoods@gmail.com
+  </div>
+</div>        
           <div className="mt-4 text-sm text-gray-700">Address: Jagadhri, Yamunanagar, Haryana • Phone: +91-8053031325 • Email: gumtree.plywoods@gmail.com</div>
         </div>
       </div>
@@ -418,7 +426,7 @@ const Contact = () => {
 <div className="mt-12 grid md:grid-cols-3 gap-6">
   {[
     {
-      title: 'MR / BWR / BWP',
+      title: 'MR / BWR / FR',
       text: 'All major grades available in popular and eucalyptus thicknesses with consistent quality.',
     },
     {
