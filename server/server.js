@@ -111,12 +111,36 @@ app.get("/api/categories", async (req, res) => {
   }
 });
 
+// app.get("/api/products", async (req, res) => {
+//   const { category } = req.query;
+//   const q = category ? { category } : {};
+//   const items = await Product.find(q).sort({ createdAt: -1 });
+//   res.json(items);
+// });
+
+
 app.get("/api/products", async (req, res) => {
-  const { category } = req.query;
-  const q = category ? { category } : {};
-  const items = await Product.find(q).sort({ createdAt: -1 });
-  res.json(items);
+  try {
+    const { category } = req.query;
+
+    const filter = category
+      ? {
+          category: {
+            $regex: `^${category.trim()}$`,
+            $options: "i"
+          }
+        }
+      : {};
+
+    const items = await Product.find(filter).sort({ createdAt: -1 });
+
+    res.json(items);
+  } catch (err) {
+    console.error("Products fetch error:", err);
+    res.status(500).json({ error: err.message });
+  }
 });
+
 const messageSchema = new mongoose.Schema({
   name: String,
   email: String,
