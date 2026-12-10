@@ -455,53 +455,128 @@ const Contact = () => {
 const ChatWidget = () => {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
-  const [msgs, setMsgs] = useState(() => [{ role: 'bot', text: 'Namaste! How can I help you today?' }]);
+  const [loading, setLoading] = useState(false);
+  const [msgs, setMsgs] = useState(() => [
+    { role: 'bot', text: 'Namaste! How can I help you today?' }
+  ]);
+  const endRef = useRef(null);
+
   const sessionId = useMemo(() => {
     const k = 'gumtree_chat_session';
     let id = localStorage.getItem(k);
-    if (!id) { id = Math.random().toString(36).slice(2); localStorage.setItem(k, id); }
+    if (!id) {
+      id = Math.random().toString(36).slice(2);
+      localStorage.setItem(k, id);
+    }
     return id;
   }, []);
 
+  useEffect(() => {
+    if (open) {
+      endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [msgs, open, loading]);
+
   const send = async () => {
     const text = input.trim();
-    if (!text) return;
-    setMsgs(m => [...m, { role: 'user', text }]);
+    if (!text || loading) return;
+    setMsgs((m) => [...m, { role: 'user', text }]);
     setInput('');
+    setLoading(true);
     try {
-const res = await fetch('https://gumtree-backend-u7q8.onrender.com/api/chat', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ sessionId, text })
-});      const data = await res.json();
-      setMsgs(m => [...m, { role: 'bot', text: data.reply || 'OK' }]);
+      const res = await fetch('https://gumtree-backend-u7q8.onrender.com/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId, text })
+      });
+      const data = await res.json();
+      setMsgs((m) => [...m, { role: 'bot', text: data.reply || 'OK' }]);
     } catch {
-      setMsgs(m => [...m, { role: 'bot', text: 'Network issue. Please call us for instant support.' }]);
+      setMsgs((m) => [
+        ...m,
+        { role: 'bot', text: 'Network issue. Please call +91-8053031325 for instant support.' }
+      ]);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="fixed bottom-4 right-4">
+    <div className="fixed bottom-4 right-4 z-[60] flex flex-col items-end">
       {open && (
-        <div className="w-80 h-96 rounded-2xl border shadow-lg bg-white flex flex-col overflow-hidden mb-3">
-          <div className="px-4 py-3 border-b font-semibold">Chat with Gumtree</div>
-          <div className="flex-1 p-3 space-y-2 overflow-auto">
-            {msgs.map((m, i) => (
-              <div key={i} className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${m.role==='bot' ? 'bg-gray-100' : 'bg-green-700 text-white ml-auto'}`}>{m.text}</div>
-            ))}
+        <div className="w-[calc(100vw-2rem)] sm:w-96 h-[min(72dvh,28rem)] rounded-2xl border border-[#d5c29e] shadow-2xl bg-white flex flex-col overflow-hidden mb-3">
+          {/* Header */}
+          <div className="px-4 py-3 bg-green-800 text-white flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              <div>
+                <div className="font-semibold text-sm leading-tight">Chat with Gumtree</div>
+                <div className="text-[11px] text-green-100">Jagadhri Support Desk</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close chat"
+              className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-lg leading-none"
+            >
+              ✕
+            </button>
           </div>
-          <div className="p-2 border-t flex gap-2">
-            <input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&send()}
-              className="flex-1 rounded-xl border px-3 py-2 text-sm" placeholder="Ask about price, stock..." />
-            <Button className="bg-green-700 text-white" onClick={send}>Send</Button>
+
+          {/* Messages */}
+          <div className="flex-1 p-3 space-y-2.5 overflow-y-auto bg-[#faf8f3]">
+            {msgs.map((m, i) => (
+              <div
+                key={i}
+                className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed break-words shadow-sm ${
+                  m.role === 'bot'
+                    ? 'bg-white text-gray-800 border border-gray-200 rounded-bl-sm'
+                    : 'bg-green-700 text-white ml-auto rounded-br-sm'
+                }`}
+              >
+                {m.text}
+              </div>
+            ))}
+            {loading && (
+              <div className="max-w-[60%] rounded-2xl px-3.5 py-2 text-xs bg-white text-gray-500 border border-gray-200">
+                Typing...
+              </div>
+            )}
+            <div ref={endRef} />
+          </div>
+
+          {/* Input Bar */}
+          <div className="p-2.5 border-t bg-white flex items-center gap-2">
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && send()}
+              className="flex-1 min-w-0 rounded-xl border border-gray-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:border-green-700"
+              placeholder="Ask about price, stock..."
+            />
+            <Button
+              type="button"
+              disabled={loading || !input.trim()}
+              className="bg-green-700 text-white px-4 py-2 shrink-0 disabled:opacity-50"
+              onClick={send}
+            >
+              Send
+            </Button>
           </div>
         </div>
       )}
-      <Button className="bg-green-700 text-white" onClick={() => setOpen(o=>!o)}>{open? 'Close' : 'Chat'}</Button>
+
+      <Button
+        type="button"
+        className="bg-green-800 text-white px-5 py-2.5 rounded-full shadow-lg"
+        onClick={() => setOpen((o) => !o)}
+      >
+        {open ? 'Close Chat' : '💬 Chat'}
+      </Button>
     </div>
   );
 };
-
 // ---------- App ----------
 export default function App() {
     const [quoteOpen, setQuoteOpen] = useState(false);
@@ -542,7 +617,7 @@ Quantity: ${quote.qty} sheets`;
 
 
 {/* ---- Floating Call & WhatsApp Buttons ---- */}
-<div className="fixed bottom-32 right-4 flex flex-col gap-3 z-50">
+<div className="fixed bottom-20 right-4 flex flex-col gap-2.5 z-40">
   <a href="tel:+918053031325" className="bg-green-700 text-white px-4 py-3 rounded-full shadow-lg hover:bg-green-800 transition flex items-center gap-2">
     📞 Call
   </a>
