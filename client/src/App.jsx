@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, NavLink, useNavigate } from 'react-router-dom';
 import AdminLogin from './admin/Login.jsx';
 import AdminDashboard from './admin/Dashboard.jsx';
@@ -213,7 +213,7 @@ const Home = () => {
            {/* RIGHT SINGLE VIDEO */}
             <div className="w-full h-72 sm:h-80 md:h-96 overflow-hidden rounded-2xl shadow-lg border border-[#d5c29e]">
               <video
-                src="https://res.cloudinary.com/df9hmbsiz/video/upload/v1796908580/074d837d-782f-44e9-8ea8-0b6debace116.mp4"
+                src="https://res.cloudinary.com/df9hmbsiz/video/upload/f_auto,q_auto/v1796908580/074d837d-782f-44e9-8ea8-0b6debace116.mp4"
                 autoPlay
                 muted
                 loop
