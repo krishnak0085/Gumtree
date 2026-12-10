@@ -370,7 +370,7 @@ const Contact = () => {
         </div>
         <div>
           <div className="h-64 rounded-2xl bg-gray-100 grid place-items-center text-gray-500">Map / Factory Photo</div>
-          <div className="mt-4 text-sm text-gray-700">Address: Jagadhri, Yamunanagar, Haryana • Phone: +91-XXXXXXXXXX • Email: sales@gumtreeplywood.com</div>
+          <div className="mt-4 text-sm text-gray-700">Address: Jagadhri, Yamunanagar, Haryana • Phone: +91-8053031325 • Email: gumtree.plywoods@gmail.com</div>
         </div>
       </div>
 
@@ -379,11 +379,11 @@ const Contact = () => {
   {[
     {
       title: 'MR / BWR / BWP',
-      text: 'All major grades available in popular thicknesses with consistent quality.',
+      text: 'All major grades available in popular and eucalyptus thicknesses with consistent quality.',
     },
     {
       title: 'Construction Ready',
-      text: 'Shuttering ply and Block Boards engineered for strength and stability.',
+      text: 'Block Boards engineered for strength and stability.',
     },
     {
       title: 'Fast Dispatch',
