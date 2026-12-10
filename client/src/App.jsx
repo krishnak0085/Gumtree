@@ -414,9 +414,6 @@ const Contact = () => {
       className="w-full h-full object-cover"
     />
   </div>
-  <div className="mt-4 text-sm text-gray-700">
-    Address: Jagadhri, Yamunanagar, Haryana • Phone: +91-8053031325 • Email: gumtree.plywoods@gmail.com
-  </div>
 </div>        
           <div className="mt-4 text-sm text-gray-700">Address: Jagadhri, Yamunanagar, Haryana • Phone: +91-8053031325 • Email: gumtree.plywoods@gmail.com</div>
         </div>
