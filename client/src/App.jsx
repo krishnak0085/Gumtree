@@ -112,11 +112,64 @@ const Footer = () => (
             <li><a href="/contact" className="hover:underline">Contact</a></li>
           </ul>
         </div>
-        <div>
+        {/* <div>
           <div className="font-semibold mb-2">Contact</div>
           <div className="text-gray-600">Phone: +91-8053031325</div>
           <div className="text-gray-600">Email: gumtree.plywoods@gmail.com</div>
-        </div>
+          <div className="text-gray-600">instagram: gumtreeplywood </div>
+          <div className="text-gray-600">facebook: gumtree plywood </div>
+          
+        </div> */}
+
+        <div>
+  <div className="font-semibold mb-2">Contact</div>
+  <div className="space-y-1 text-gray-600">
+    <div>
+      Phone:{" "}
+      <a
+        href="tel:+918053031325"
+        className="hover:text-green-800 hover:underline transition"
+      >
+        +91-8053031325
+      </a>
+    </div>
+
+    <div>
+      Email:{" "}
+      <a
+        href="mailto:gumtree.plywoods@gmail.com"
+        className="hover:text-green-800 hover:underline transition"
+      >
+        gumtree.plywoods@gmail.com
+      </a>
+    </div>
+
+    <div>
+      Instagram:{" "}
+      <a
+        href="https://www.instagram.com/gumtreeplywood/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-green-800 hover:underline transition"
+      >
+        @gumtreeplywood
+      </a>
+    </div>
+
+    <div>
+      Facebook:{" "}
+      <a
+        href="https://www.facebook.com/gumtreeplywood/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-green-800 hover:underline transition"
+      >
+        Gumtree Plywood
+      </a>
+    </div>
+  </div>
+</div>
+        
       </div>
       <div className="py-6 text-xs text-gray-500">© {new Date().getFullYear()} Gumtree Plywood. All rights reserved.</div>
     </Container>
@@ -369,7 +422,13 @@ const Contact = () => {
           </form>
         </div>
         <div>
-          <div className="h-64 rounded-2xl bg-gray-100 grid place-items-center text-gray-500">Map / Factory Photo</div>
+<div className="h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md border border-[#d5c29e]">
+  <img
+    src="https://res.cloudinary.com/df9hmbsiz/image/upload/YOUR_IMAGE_ID/factory.jpg"
+    alt="Gumtree Plywood Factory - Jagadhri, Yamunanagar"
+    className="w-full h-full object-cover"
+  />
+</div>         
           <div className="mt-4 text-sm text-gray-700">Address: Jagadhri, Yamunanagar, Haryana • Phone: +91-8053031325 • Email: gumtree.plywoods@gmail.com</div>
         </div>
       </div>
