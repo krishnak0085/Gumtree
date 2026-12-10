@@ -210,40 +210,21 @@ const Home = () => {
               </p>
             </div>
 
-            {/* RIGHT SLIDER */}
-            <div className="relative w-full h-72 sm:h-80 md:h-96 overflow-hidden rounded-2xl shadow-lg border border-[#d5c29e]">
-              <div
-                className="flex transition-transform duration-700"
-                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-              >
-                {slides.map((src, i) => (
-                  <img
-                    key={i}
-                    src={src}
-                    className="w-full h-full object-cover flex-shrink-0"
-                    style={{ minWidth: "100%" }}
-                    alt="Gumtree Factory"
-                  />
-                ))}
-              </div>
-
-              {/* Dots */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
-                {slides.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentSlide(i)}
-                    className={`w-3 h-3 rounded-full border border-white ${
-                      currentSlide === i ? "bg-white" : "bg-white/40"
-                    }`}
-                  />
-                ))}
-              </div>
+           {/* RIGHT SINGLE VIDEO */}
+            <div className="w-full h-72 sm:h-80 md:h-96 overflow-hidden rounded-2xl shadow-lg border border-[#d5c29e]">
+              <video
+                src="https://res.cloudinary.com/df9hmbsiz/video/upload/v1796908580/074d837d-782f-44e9-8ea8-0b6debace116.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
+              />
             </div>
-
           </div>
         </Container>
       </section>
+             
 
       {/* FEATURES SECTION */}
       <section className="py-12  bg-cover bg-center bg-fixed">
