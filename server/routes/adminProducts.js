@@ -4,11 +4,27 @@ import Product from "../models/Product.js";
 const router = express.Router();
 
 // Get all products (admin)
+// router.get("/", async (req, res) => {
+//   const items = await Product.find().sort({ createdAt: -1 });
+//   res.json(items);
+// });
+// Get products (with optional category filter)
 router.get("/", async (req, res) => {
-  const items = await Product.find().sort({ createdAt: -1 });
-  res.json(items);
-});
+  try {
+    const { category } = req.query;
 
+    const filter = category
+      ? { category: new RegExp(`^${category}$`, "i") }
+      : {};
+
+    const items = await Product.find(filter).sort({ createdAt: -1 });
+
+    res.json(items);
+  } catch (err) {
+    console.error("Fetch products error:", err);
+    res.status(500).json({ error: err.message });
+  }
+});
 // Add product
 router.post("/", async (req, res) => {
   try {
