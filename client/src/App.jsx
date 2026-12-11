@@ -257,17 +257,17 @@ const Home = () => {
               </p>
             </div>
 
-           {/* RIGHT SINGLE VIDEO */}
-            <div className="w-full h-72 sm:h-80 md:h-96 overflow-hidden rounded-2xl shadow-lg border border-[#d5c29e]">
-              <video
-                src="https://res.cloudinary.com/df9hmbsiz/video/upload/f_auto,q_auto/v1796908580/074d837d-782f-44e9-8ea8-0b6debace116.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-full object-cover"
-              />
-            </div>
+          {/* RIGHT SINGLE VIDEO (Vertical 9:16) */}
+<div className="mx-auto w-full max-w-[290px] sm:max-w-[320px] aspect-[9/16] overflow-hidden rounded-3xl shadow-2xl border-2 border-[#c9a858] bg-black">
+  <video
+    src="https://res.cloudinary.com/df9hmbsiz/video/upload/f_mp4,q_auto:best/v1796908580/074d837d-782f-44e9-8ea8-0b6debace116.mp4"
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="w-full h-full object-cover"
+  />
+</div>
           </div>
         </Container>
       </section>
