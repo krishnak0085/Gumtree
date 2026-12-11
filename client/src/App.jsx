@@ -423,49 +423,60 @@ const Contact = () => {
     
     );
   }
-
   return (
-      <>
-    <Hero title="Get a Quote" subtitle="We respond quickly." />
-    <Container>
-      <div className="py-12 grid md:grid-cols-2 gap-8">
-        <div>
-          <h2 className="text-3xl font-bold">Get a Quote</h2>
-          <p className="text-gray-600 mt-2">Share quantities, grade & thickness. We respond quickly.</p>
-          <form onSubmit={onSubmit} className="mt-6 space-y-4">
-            {['name','email','phone'].map(k => (
-              <div key={k}>
-                <label className="block text-sm font-medium capitalize">{k}</label>
-                <input name={k} value={form[k]} onChange={onChange}
-                  className="mt-1 w-full rounded-xl border px-3 py-2" placeholder={k==='phone' ? '+91-' : ''} />
+    <>
+      <Hero title="Get a Quote" subtitle="We respond quickly." />
+      <Container>
+        <div className="py-12 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-3xl font-bold">Get a Quote</h2>
+            <p className="text-gray-600 mt-2">
+              Share quantities, grade &amp; thickness. We respond quickly.
+            </p>
+            <form onSubmit={onSubmit} className="mt-6 space-y-4">
+              {['name', 'email', 'phone'].map((k) => (
+                <div key={k}>
+                  <label className="block text-sm font-medium capitalize">{k}</label>
+                  <input
+                    name={k}
+                    value={form[k]}
+                    onChange={onChange}
+                    className="mt-1 w-full rounded-xl border px-3 py-2"
+                    placeholder={k === 'phone' ? '+91-' : ''}
+                  />
+                </div>
+              ))}
+              <div>
+                <label className="block text-sm font-medium">Message</label>
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={onChange}
+                  className="mt-1 w-full rounded-xl border px-3 py-2 h-28"
+                  placeholder="I need 50 sheets BWR 18mm in Delhi..."
+                />
               </div>
-            ))}
-            <div>
-              <label className="block text-sm font-medium">Message</label>
-              <textarea name="message" value={form.message} onChange={onChange}
-                className="mt-1 w-full rounded-xl border px-3 py-2 h-28" placeholder="I need 50 sheets BWR 18mm in Delhi..." />
-            </div>
-            {error && <div className="text-sm text-red-600">{error}</div>}
-            <Button className="bg-green-700 text-white">Send</Button>
-          </form>
-        </div>
-        <div>
-<div>
-  <div className="h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md border border-[#d5c29e]">
-    <video
-      src="https://res.cloudinary.com/df9hmbsiz/video/upload/f_auto,q_auto/v1796908580/074d837d-782f-44e9-8ea8-0b6debace116.mp4"
-      autoPlay
-      muted
-      loop
-      playsInline
-      className="w-full h-full object-cover"
-    />
-  </div>
-</div>        
-          <div className="mt-4 text-sm text-gray-700">Address: Jagadhri, Yamunanagar, Haryana • Phone: +91-8053031325 • Email: gumtree.plywoods@gmail.com</div>
-        </div>
-      </div>
+              {error && <div className="text-sm text-red-600">{error}</div>}
+              <Button className="bg-green-700 text-white">Send</Button>
+            </form>
+          </div>
 
+          <div className="flex flex-col items-center">
+            <div className="w-full max-w-[290px] sm:max-w-[320px] aspect-[9/16] overflow-hidden rounded-3xl shadow-xl border-2 border-[#c9a858] bg-black">
+              <video
+                src="https://res.cloudinary.com/df9hmbsiz/video/upload/f_mp4,q_auto:best/v1796908580/074d837d-782f-44e9-8ea8-0b6debace116.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="mt-4 text-sm text-gray-700 text-center">
+              Address: Jagadhri, Yamunanagar, Haryana • Phone: +91-8053031325 • Email: gumtree.plywoods@gmail.com
+            </div>
+          </div>
+        </div>
 {/* ✅ Add Feature Section Here */}
 <div className="mt-12 grid md:grid-cols-3 gap-6">
   {[
