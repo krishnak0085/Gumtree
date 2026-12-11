@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BrowserRouter, Routes, Route, NavLink, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import AdminLogin from './admin/Login.jsx';
 import AdminDashboard from './admin/Dashboard.jsx';
 import Products from "./pages/Products";
@@ -636,6 +636,13 @@ const ChatWidget = () => {
   );
 };
 // ---------- App ----------
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 export default function App() {
     const [quoteOpen, setQuoteOpen] = useState(false);
 const [quote, setQuote] = useState({ name:"", city:"", grade:"", qty:"" });
@@ -653,6 +660,7 @@ Quantity: ${quote.qty} sheets`;
 
   return (
     <BrowserRouter>
+            <ScrollToTop />
       <div className="min-h-screen flex flex-col">
         <Navbar />
         <main className="flex-1">
